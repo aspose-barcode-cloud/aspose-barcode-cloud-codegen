@@ -15,8 +15,16 @@ fi
 # java -DdebugOperations -jar Tools/openapi-generator-cli.jar generate -i "${specSource}" -g php -t Templates/php -o "${tempDir}" -c config-php.json > debugOperations.php.json; exit
 java -jar Tools/openapi-generator-cli.jar generate -i "${specSource}" -g php -t Templates/php -o "${tempDir}" -c config-php.json
 
-# Restore namespaces flattened by generator 7.22.0 for single-reference allOf properties.
-sed -i 's|\\AsposeBarCodeModel|\\Aspose\\BarCode\\Model\\|g' "${tempDir}/lib/Model/"*.php
+# Restore namespaces flattened by generator 7.22.0 when a $ref has sibling keywords
+# (description, default) or is the only entry of an allOf: it emits
+# \AsposeBarCodeModelGenerateParams instead of \Aspose\BarCode\Model\GenerateParams,
+# in the models and in the docs. Model docs link a type by its file name, so the
+# link target (\AsposeBarCodeModelGenerateParams.md) becomes (GenerateParams.md).
+for file in "${tempDir}/lib/Model/"*.php "${tempDir}/docs/Api/"*.md "${tempDir}/docs/Model/"*.md; do
+    sed -e 's|(\\AsposeBarCodeModel\([A-Za-z0-9_]*\.md)\)|(\1|g' \
+        -e 's|\\AsposeBarCodeModel|\\Aspose\\BarCode\\Model\\|g' "${file}" > "${file}.tmp"
+    mv "${file}.tmp" "${file}"
+done
 
 python Tools/split-php-file.py "${tempDir}/lib/Api/GenerateApi.php" "${tempDir}/lib/Requests/"
 python Tools/split-php-file.py "${tempDir}/lib/Api/ScanApi.php" "${tempDir}/lib/Requests/"
