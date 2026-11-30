@@ -129,8 +129,8 @@ repositories changes.
 ### Adding a new SDK
 
 1. Give the SDK a `make cover` target that leaves one of the report formats above under `coverage/` and
-   ends with `$(PYTHON) scripts/coverage.py <format> coverage/<report>`, where
-   `PYTHON ?= $(shell command -v python 2>/dev/null || echo python3)`.
+   ends with `$(PYTHON) scripts/coverage.py <format> coverage/<report>`, where `PYTHON ?= python`
+   (on plain Debian or Ubuntu, `sudo apt install python-is-python3` provides `python`).
 2. Call `../scripts/copy-common-files.bash "$targetDir"` from its `codegen/generate-<sdk>.bash`; it
    copies `scripts/coverage.py`, `scripts/publish-coverage.py`, `scripts/check-badges.bash` and `LICENSE`.
 3. In its workflow: `permissions: contents: read` at the top, an `actions/upload-artifact` step after

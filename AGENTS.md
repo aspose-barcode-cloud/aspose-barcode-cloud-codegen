@@ -25,6 +25,18 @@ repository/branch table and details.
 ## Scripting requirements
 
 - Never use Perl — neither standalone Perl scripts nor inline one-liners (e.g. `perl -pe` in shell scripts or Makefiles). Use Python instead.
+- Call the interpreter `python`, never `python3`, in this repository and in the SDK submodules: `python script.py`
+  in shell scripts, `#!/usr/bin/env python` shebangs and `PYTHON ?= python` in Makefiles, with no fallback to
+  another interpreter name. See [Python3](#python3).
+
+## Python3
+
+Where `python` comes from:
+
+- **GitHub Actions:** the hosted `ubuntu-latest` (`ubuntu-26.04`) and `ubuntu-24.04` runners have
+  `/usr/bin/python`, and the `python:3` Docker image has it too. Workflows need no setup step for it.
+- **Plain Ubuntu or Debian, including WSL:** there is no `python` command until you run
+  `sudo apt install python-is-python3`. An activated virtual environment also provides `python`.
 
 ## Files shared by all SDKs
 
