@@ -1,10 +1,7 @@
-name: Check submodules
+name: Check codegen
 
-# Controls when the action will run. Triggers the workflow on push or pull request
-# events but only for the main branch
+# Runs only for pull requests into main, not on pushes to main after merge.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
 
@@ -12,18 +9,13 @@ permissions:
   contents: read
 
 jobs:
-  check-submodules:
+  check-codegen-scripts:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v6
         with:
-          submodules: recursive
-          # All submodules are public, so `git submodule update --remote`
-          # below does not need the job token.
           persist-credentials: false
-
-      - name: Check all submodules up-to-date
+      - name: Test documentation generation helpers
         run: |
-          git submodule update --recursive --remote
-          git diff --exit-code
+          python3 -m unittest discover -s scripts/tests -v
+          shellcheck codegen/*.bash

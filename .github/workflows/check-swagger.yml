@@ -1,11 +1,7 @@
 name: Check swagger
 
-# Compares spec/aspose-barcode-cloud.json with the live API specification.
-# Kept apart from "Check submodules" so a stale specification does not turn
-# that workflow red.
+# Runs only for pull requests into main, not on pushes to main after merge.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
 

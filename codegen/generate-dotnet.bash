@@ -39,8 +39,8 @@ for ifile in "$tempDir/src/Aspose.BarCode.Cloud.Sdk.Test/Api/"*.cs; do
      case "$base" in
           ApiBaseTests.cs|DependencyInjectionTests.cs) continue ;;
      esac
-     new_name=$targetDir/src/Interfaces/I$(echo "$base" | sed 's/Tests//')
-     mv "$ifile" "$new_name"
+     name=$(basename "$ifile" Tests.cs)
+     mv "$ifile" "$targetDir/src/Interfaces/I$name.cs"
 done
 
 mv $tempDir/src/Aspose.BarCode.Cloud.Sdk/Client/Configuration.cs $targetDir/src/Api/
