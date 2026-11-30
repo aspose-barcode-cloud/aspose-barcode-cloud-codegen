@@ -1,0 +1,26 @@
+name: Check submodules
+
+# Runs only for pull requests into main, not on pushes to main after merge.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-submodules:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          # All submodules are public, so `git submodule update --remote`
+          # below does not need the job token.
+          persist-credentials: false
+
+      - name: Check all submodules up-to-date
+        run: |
+          git submodule update --recursive --remote
+          git diff --exit-code
