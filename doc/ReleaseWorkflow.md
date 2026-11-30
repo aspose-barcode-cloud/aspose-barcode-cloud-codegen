@@ -4,8 +4,9 @@ Release workflow
 Requirements
 ------------
 
-Windows: Bash, WSL, Python3, Java runtime
+Windows: Bash, WSL, Python, Java runtime
 WSL: Debian (or Ubuntu) Bullseye
+Debian and Ubuntu: `sudo apt install python-is-python3` provides the `python` command the scripts call.
 Debian packages: list in file `./doc/deb_packages.list`. To install run `./scripts/install-all-packages.bash` in your Debian on WSL
 Swift SDK: Swift 6.0 or newer and SwiftFormat 0.64.0 for reproducible formatting.
 Older SwiftFormat versions do not recognize every rule in the generated `.swiftformat`.
