@@ -3,6 +3,10 @@
         "jwt.mustache": {
             "destinationFilename": "jwt.go",
             "templateType": "SupportingFiles"
+        },
+        "client_test.mustache": {
+            "destinationFilename": "client_test.go",
+            "templateType": "SupportingFiles"
         }
     },
     "packageName": "barcode",

@@ -11,9 +11,9 @@ import 'package:{{pubName}}/aspose_barcode_cloud.dart';
 {{#allowableValues}}
 ## Allowable values
 
-{{#enumVars}}
-* {{#-first}}**{{/-first}}{{{classname}}}.{{name}}{{#-first}}**{{/-first}}
-{{/enumVars}}
+{{#values}}
+* {{#-first}}**{{/-first}}{{{classname}}}.{{.}}{{#-first}}**{{/-first}}
+{{/values}}
 {{/allowableValues}}
 {{#hasVars}}
 
@@ -21,7 +21,7 @@ import 'package:{{pubName}}/aspose_barcode_cloud.dart';
 
 Name | Type | Description | Notes
 ---- | ---- | ----------- | -----
-{{#vars}}**{{name}}** | {{#isPrimitiveType}}**{{datatype}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{datatype}}**]({{complexType}}.md){{/isPrimitiveType}} | {{description}} | {{^required}}[optional] {{/required}}{{#readOnly}}[readonly] {{/readOnly}}{{#defaultValue}}[default to {{defaultValue}}]{{/defaultValue}}
+{{#vars}}**{{name}}** | {{#isPrimitiveType}}**{{datatype}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{datatype}}**]({{complexType}}.md){{/isPrimitiveType}} | {{description}} | {{^required}}[optional] {{/required}}{{#readOnly}}[readonly] {{/readOnly}}{{^isEnumRef}}{{#defaultValue}}[default to {{defaultValue}}]{{/defaultValue}}{{/isEnumRef}}
 {{/vars}}
 {{/hasVars}}
 {{/model}}{{/models}}
