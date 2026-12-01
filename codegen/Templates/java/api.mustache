@@ -125,8 +125,15 @@ public class {{classname}} {
         final String {{localVariablePrefix}}contentType = {{localVariablePrefix}}apiClient.selectHeaderContentType({{localVariablePrefix}}contentTypes);
         {{localVariablePrefix}}headerParams.put("Content-Type", {{localVariablePrefix}}contentType);
 
-        if(progressListener != null) {
-            {{localVariablePrefix}}apiClient.getHttpClient().networkInterceptors().add(new okhttp3.Interceptor() {
+        okhttp3.Call {{localVariablePrefix}}call = {{localVariablePrefix}}apiClient.buildCall({{localVariablePrefix}}path, "{{httpMethod}}", {{localVariablePrefix}}queryParams, {{localVariablePrefix}}collectionQueryParams, {{localVariablePrefix}}postBody, {{localVariablePrefix}}headerParams, {{localVariablePrefix}}formParams, {{localVariablePrefix}} progressRequestListener);
+        if (progressListener == null) {
+            return {{localVariablePrefix}}call;
+        }
+
+        // OkHttpClient.networkInterceptors() is immutable, so report download progress
+        // through a per-call copy of the client that shares its connection pool.
+        okhttp3.OkHttpClient {{localVariablePrefix}}progressClient = {{localVariablePrefix}}apiClient.getHttpClient().newBuilder()
+            .addNetworkInterceptor(new okhttp3.Interceptor() {
                 @Override
                 public okhttp3.Response intercept(okhttp3.Interceptor.Chain chain) throws IOException {
                     okhttp3.Response originalResponse = chain.proceed(chain.request());
@@ -134,10 +141,9 @@ public class {{classname}} {
                     .body(new ProgressResponseBody(originalResponse.body(), progressListener))
                     .build();
                 }
-            });
-        }
-
-        return {{localVariablePrefix}}apiClient.buildCall({{localVariablePrefix}}path, "{{httpMethod}}", {{localVariablePrefix}}queryParams, {{localVariablePrefix}}collectionQueryParams, {{localVariablePrefix}}postBody, {{localVariablePrefix}}headerParams, {{localVariablePrefix}}formParams, {{localVariablePrefix}} progressRequestListener);
+            })
+            .build();
+        return {{localVariablePrefix}}progressClient.newCall({{localVariablePrefix}}call.request());
     }
 
     {{#isDeprecated}}

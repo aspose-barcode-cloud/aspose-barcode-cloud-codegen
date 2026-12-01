@@ -19,7 +19,6 @@ Method | HTTP request | Description
 
 ### Example
 ```python
-import time
 import {{{packageName}}}
 from {{{packageName}}}.rest import ApiException
 from pprint import pprint
@@ -38,14 +37,14 @@ configuration = {{{packageName}}}.Configuration(access_token="YOUR_ACCESS_TOKEN"
 
 # create an instance of the API class
 api_instance = {{{packageName}}}.{{{classname}}}({{{packageName}}}.ApiClient(configuration))
-{{#allParams}}{{paramName}} = {{{example}}} # {{{dataType}}} | {{{description}}}{{^required}} (optional){{/required}}{{#defaultValue}} (default to {{{.}}}){{/defaultValue}}
+{{#allParams}}{{paramName}} = {{#isEnumRef}}{{{packageName}}}.{{{dataType}}}.{{#allowableValues}}{{#values}}{{#-first}}{{#lambda.uppercase}}{{{.}}}{{/lambda.uppercase}}{{/-first}}{{/values}}{{/allowableValues}}{{/isEnumRef}}{{^isEnumRef}}{{{example}}}{{/isEnumRef}} # {{{dataType}}} | {{{description}}}{{^required}} (optional){{/required}}{{#defaultValue}} (default to {{{.}}}){{/defaultValue}}
 {{/allParams}}
 {{/hasAuthMethods}}
 {{^hasAuthMethods}}
 
 # create an instance of the API class
 api_instance = {{{packageName}}}.{{{classname}}}()
-{{#allParams}}{{paramName}} = {{{example}}} # {{{dataType}}} | {{{description}}}{{^required}} (optional){{/required}}{{#defaultValue}} (default to {{{.}}}){{/defaultValue}}
+{{#allParams}}{{paramName}} = {{#isEnumRef}}{{{packageName}}}.{{{dataType}}}.{{#allowableValues}}{{#values}}{{#-first}}{{#lambda.uppercase}}{{{.}}}{{/lambda.uppercase}}{{/-first}}{{/values}}{{/allowableValues}}{{/isEnumRef}}{{^isEnumRef}}{{{example}}}{{/isEnumRef}} # {{{dataType}}} | {{{description}}}{{^required}} (optional){{/required}}{{#defaultValue}} (default to {{{.}}}){{/defaultValue}}
 {{/allParams}}
 {{/hasAuthMethods}}
 
@@ -61,7 +60,7 @@ except ApiException as e:
 {{^allParams}}This endpoint does not need any parameter.{{/allParams}}{{#allParams}}{{#-last}}
 Name | Type | Description  | Notes
 ---- | ---- | ------------ | -----{{/-last}}{{/allParams}}
-{{#allParams}} **{{paramName}}** | {{#isFile}}**{{dataType}}**{{/isFile}}{{^isFile}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{dataType}}**]({{baseType}}.md){{/isPrimitiveType}}{{/isFile}}| {{description}} | {{^required}}[optional] {{/required}}{{#defaultValue}}[default to {{defaultValue}}]{{/defaultValue}}
+{{#allParams}} **{{paramName}}** | {{#isFile}}**{{dataType}}**{{/isFile}}{{^isFile}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{dataType}}**]({{#isEnumRef}}{{dataType}}{{/isEnumRef}}{{^isEnumRef}}{{baseType}}{{/isEnumRef}}.md){{/isPrimitiveType}}{{/isFile}}| {{description}} | {{^required}}[optional] {{/required}}{{#defaultValue}}[default to {{{defaultValue}}}]{{/defaultValue}}
 {{/allParams}}
 
 ### Return type
