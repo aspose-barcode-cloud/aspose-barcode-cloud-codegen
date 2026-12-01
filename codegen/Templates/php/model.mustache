@@ -237,13 +237,13 @@ class {{classname}} {{#parentSchema}}extends {{{parent}}} {{/parentSchema}}{{^pa
         {{/isEnum}}
         {{#hasValidation}}
         {{#maxLength}}
-        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}(strlen($this->container['{{name}}']) > {{maxLength}})) {
+        if (!is_null($this->container['{{name}}']) && (strlen($this->container['{{name}}']) > {{maxLength}})) {
             $invalidProperties[] = "invalid value for '{{name}}', the character length must be smaller than or equal to {{{maxLength}}}.";
         }
 
         {{/maxLength}}
         {{#minLength}}
-        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}(strlen($this->container['{{name}}']) < {{minLength}})) {
+        if (!is_null($this->container['{{name}}']) && (strlen($this->container['{{name}}']) < {{minLength}})) {
             $invalidProperties[] = "invalid value for '{{name}}', the character length must be bigger than or equal to {{{minLength}}}.";
         }
 
@@ -261,19 +261,19 @@ class {{classname}} {{#parentSchema}}extends {{{parent}}} {{/parentSchema}}{{^pa
 
         {{/minimum}}
         {{#pattern}}
-        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}!preg_match("{{{pattern}}}", $this->container['{{name}}'])) {
+        if (!is_null($this->container['{{name}}']) && !preg_match("{{{pattern}}}", $this->container['{{name}}'])) {
             $invalidProperties[] = "invalid value for '{{name}}', must be conform to the pattern {{{pattern}}}.";
         }
 
         {{/pattern}}
         {{#maxItems}}
-        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}(count($this->container['{{name}}']) > {{maxItems}})) {
+        if (!is_null($this->container['{{name}}']) && (count($this->container['{{name}}']) > {{maxItems}})) {
             $invalidProperties[] = "invalid value for '{{name}}', number of items must be less than or equal to {{{maxItems}}}.";
         }
 
         {{/maxItems}}
         {{#minItems}}
-        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}(count($this->container['{{name}}']) < {{minItems}})) {
+        if (!is_null($this->container['{{name}}']) && (count($this->container['{{name}}']) < {{minItems}})) {
             $invalidProperties[] = "invalid value for '{{name}}', number of items must be greater than or equal to {{{minItems}}}.";
         }
 
@@ -312,37 +312,37 @@ class {{classname}} {{#parentSchema}}extends {{{parent}}} {{/parentSchema}}{{^pa
         {{/isEnum}}
         {{#hasValidation}}
         {{#maxLength}}
-        if (strlen($this->container['{{name}}']) > {{maxLength}}) {
+        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}strlen($this->container['{{name}}']) > {{maxLength}}) {
             return false;
         }
         {{/maxLength}}
         {{#minLength}}
-        if (strlen($this->container['{{name}}']) < {{minLength}}) {
+        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}strlen($this->container['{{name}}']) < {{minLength}}) {
             return false;
         }
         {{/minLength}}
         {{#maximum}}
-        if ($this->container['{{name}}'] >{{#exclusiveMaximum}}={{/exclusiveMaximum}} {{maximum}}) {
+        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}$this->container['{{name}}'] >{{#exclusiveMaximum}}={{/exclusiveMaximum}} {{maximum}}) {
             return false;
         }
         {{/maximum}}
         {{#minimum}}
-        if ($this->container['{{name}}'] <{{#exclusiveMinimum}}={{/exclusiveMinimum}} {{minimum}}) {
+        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}$this->container['{{name}}'] <{{#exclusiveMinimum}}={{/exclusiveMinimum}} {{minimum}}) {
             return false;
         }
         {{/minimum}}
         {{#pattern}}
-        if (!preg_match("{{{pattern}}}", $this->container['{{name}}'])) {
+        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}!preg_match("{{{pattern}}}", $this->container['{{name}}'])) {
             return false;
         }
         {{/pattern}}
         {{#maxItems}}
-        if (count($this->container['{{name}}']) > {{maxItems}}) {
+        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}count($this->container['{{name}}']) > {{maxItems}}) {
             return false;
         }
         {{/maxItems}}
         {{#minItems}}
-        if (count($this->container['{{name}}']) < {{minItems}}) {
+        if ({{^required}}!is_null($this->container['{{name}}']) && {{/required}}count($this->container['{{name}}']) < {{minItems}}) {
             return false;
         }
         {{/minItems}}
@@ -387,6 +387,11 @@ class {{classname}} {{#parentSchema}}extends {{{parent}}} {{/parentSchema}}{{^pa
         {{/isContainer}}
         {{/isEnum}}
         {{#hasValidation}}
+        {{#required}}
+        if (is_null(${{name}})) {
+            throw new \InvalidArgumentException("'{{name}}' can't be null");
+        }
+        {{/required}}
         {{#maxLength}}
         if ({{^required}}!is_null(${{name}}) && {{/required}}(strlen(${{name}}) > {{maxLength}})) {
             throw new \InvalidArgumentException('invalid length for ${{name}} when calling {{classname}}.{{operationId}}, must be smaller than or equal to {{maxLength}}.');

@@ -20,9 +20,12 @@ java -jar Tools/openapi-generator-cli.jar generate -i "${specSource}" -g php -t 
 # \AsposeBarCodeModelGenerateParams instead of \Aspose\BarCode\Model\GenerateParams,
 # in the models and in the docs. Model docs link a type by its file name, so the
 # link target (\AsposeBarCodeModelGenerateParams.md) becomes (GenerateParams.md).
+# API docs link an enum parameter by its full type name, so the link target
+# (../Model/\Aspose\BarCode\Model\EncodeBarcodeType.md) becomes (../Model/EncodeBarcodeType.md).
 for file in "${tempDir}/lib/Model/"*.php "${tempDir}/docs/Api/"*.md "${tempDir}/docs/Model/"*.md; do
     sed -e 's|(\\AsposeBarCodeModel\([A-Za-z0-9_]*\.md)\)|(\1|g' \
-        -e 's|\\AsposeBarCodeModel|\\Aspose\\BarCode\\Model\\|g' "${file}" > "${file}.tmp"
+        -e 's|\\AsposeBarCodeModel|\\Aspose\\BarCode\\Model\\|g' \
+        -e 's|(\.\./Model/\\Aspose\\BarCode\\Model\\\([A-Za-z0-9_]*\.md)\)|(../Model/\1|g' "${file}" > "${file}.tmp"
     mv "${file}.tmp" "${file}"
 done
 
